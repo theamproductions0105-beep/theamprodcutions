@@ -301,7 +301,7 @@ export default function Home() {
           <div className="flex flex-col md:flex-row gap-8 md:gap-10 justify-center">
             {[
               { img: "/services/web-dev.jpg", title: "Website Dev. & Management", desc: "Modern, responsive websites designed to convert, along with complete maintenance and support." },
-              { img: "/services/gmb.jpeg", title: "GMB Profile Management", desc: "Optimize and manage your Google My Business profile to boost local visibility and customer reach." },
+              { img: "/services/GMB.jpg", title: "GMB Profile Management", desc: "Optimize and manage your Google My Business profile to boost local visibility and customer reach." },
             ].map((service, i) => (
               <motion.div 
                 key={i} 
@@ -327,7 +327,7 @@ export default function Home() {
           {/* Row 3: 1 card centered */}
           <div className="flex justify-center">
             {[
-              { img: "/services/seo.jpeg", title: "SEO", desc: "Improve your search rankings and drive long-term organic traffic with proven SEO strategies." },
+              { img: "/services/SEO.jpg", title: "SEO", desc: "Improve your search rankings and drive long-term organic traffic with proven SEO strategies." },
             ].map((service, i) => (
               <motion.div 
                 key={i} 
