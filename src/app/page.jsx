@@ -37,10 +37,10 @@ export default function Home() {
   const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.2]);
 
   const videoSources = [
-    "/video/Hiya.mp4",
-    "/video/Hemangi.mp4",
-    "/video/Akshaya.mp4",
-    "/video/Code.mp4",
+    "/video/efforts/web2.mp4",
+    "/video/efforts/web3.mp4",
+    "/video/efforts/web4.mp4",
+    "/video/efforts/web1.mp4",
   ];
 
   const navLinks = [
@@ -450,72 +450,83 @@ export default function Home() {
 
       {/* ABOUT SECTION */}
       <section id="about" className="overflow-hidden bg-black scroll-mt-24 py-20 md:py-28">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-2 md:gap-16">
-            {/* Image Section */}
-            <motion.div 
-              initial={{ opacity: 0, x: -60 }} 
-              whileInView={{ opacity: 1, x: 0 }} 
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="relative"
-            >
-              <img
-                src="/team-pic.jpeg"
-                alt="About"
-                className="h-[300px] w-full rounded-3xl object-cover shadow-2xl border border-[#49b1f2]/20 md:h-[420px]"
-              />
-              <motion.div 
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.5 }}
-                className="absolute -bottom-4 -right-4 rounded-2xl border border-[#49b1f2]/30 bg-black p-4 shadow-xl md:-bottom-6 md:-right-6 md:p-6"
-              >
-                <p className="text-xl text-[#49b1f2] font-semibold">Core Team</p>
-              </motion.div>
-            </motion.div>
+  <div className="mx-auto max-w-7xl px-6">
+    <div className="grid grid-cols-1 gap-12">
+      
+      {/* Image Section Removed
+      <motion.div 
+        initial={{ opacity: 0, x: -60 }} 
+        whileInView={{ opacity: 1, x: 0 }} 
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="relative"
+      >
+        <img
+          src="/team-pic.jpeg"
+          alt="About"
+          className="h-[300px] w-full rounded-3xl object-cover shadow-2xl border border-[#49b1f2]/20 md:h-[420px]"
+        />
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.8 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.5 }}
+          className="absolute -bottom-4 -right-4 rounded-2xl border border-[#49b1f2]/30 bg-black p-4 shadow-xl md:-bottom-6 md:-right-6 md:p-6"
+        >
+          <p className="text-xl font-semibold text-[#49b1f2]">Core Team</p>
+        </motion.div>
+      </motion.div>
+      */}
 
-            {/* Content Section */}
-            <motion.div 
-              initial={{ opacity: 0, x: 60 }} 
-              whileInView={{ opacity: 1, x: 0 }}
+      {/* Recreated About Section */}
+      <motion.div
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="mx-auto max-w-4xl text-center"
+      >
+        <p className="mb-4 text-sm font-medium uppercase tracking-[0.2em] text-[#49b1f2]">
+          About Us
+        </p>
+
+        <h2 className="mb-6 text-3xl font-semibold leading-tight text-white md:text-5xl">
+          About The AM Productions
+        </h2>
+
+        <p className="mx-auto mb-10 max-w-2xl text-base leading-relaxed text-white/70 md:text-lg">
+          The AM Productions elevates your social media with cinematic storytelling.
+          We create visually compelling content that captures attention and reflects
+          your brand's identity. From concept to execution, every frame is crafted
+          to engage, inspire, and leave a lasting impression.
+        </p>
+
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+          {[
+            { val: "250+", label: "Projects" },
+            { val: "15+", label: "Clients" },
+            { val: "FHD", label: "Quality" },
+          ].map((stat, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
+              transition={{ delay: i * 0.15, duration: 0.5 }}
+              className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm"
             >
-              <h2 className="mb-6 text-3xl font-semibold text-white md:text-5xl">
-                About <br/> The AM Productions
-              </h2>
-              <p className="mb-6 text-base leading-relaxed text-white/70 md:text-lg">
-                The AM Productions elevates your social media with cinematic storytelling. 
-                We create visually compelling content that captures attention and reflects 
-                your brand's identity. From concept to execution, every frame is crafted 
-                to engage and inspire.
+              <p className="text-3xl font-semibold text-[#49b1f2] md:text-4xl">
+                {stat.val}
               </p>
-              
-              {/* Stats Grid */}
-              <div className="grid grid-cols-3 gap-4 md:gap-6">
-                {[
-                  { val: "250+", label: "Projects" },
-                  { val: "15+", label: "Clients" },
-                  { val: "FHD", label: "Quality" },
-                ].map((stat, i) => (
-                  <div key={i}>
-                    <motion.p 
-                      initial={{ opacity: 0 }}
-                      whileInView={{ opacity: 1 }}
-                      transition={{ delay: i * 0.2 }}
-                      className="text-2xl font-semibold text-[#49b1f2] md:text-3xl"
-                    >
-                      {stat.val}
-                    </motion.p>
-                    <p className="text-xs text-white/50 md:text-sm">{stat.label}</p>
-                  </div>
-                ))}
-              </div>
+              <p className="mt-2 text-sm text-white/50 md:text-base">
+                {stat.label}
+              </p>
             </motion.div>
-          </div>
+          ))}
         </div>
-      </section>
+      </motion.div>
+    </div>
+  </div>
+</section>
 
       {/* CONTACT SECTION */}
       <section id="contact" className="bg-[#0a0a0a] scroll-mt-24 py-16 md:py-28">
