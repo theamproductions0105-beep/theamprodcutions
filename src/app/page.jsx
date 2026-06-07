@@ -40,7 +40,7 @@ export default function Home() {
     "/video/efforts/web2.mp4",
     "/video/efforts/web3.mp4",
     "/video/efforts/web4.mp4",
-    "/video/efforts/web_1.mov",
+    "/video/efforts/web_1.mp4",
   ];
 
   const navLinks = [
